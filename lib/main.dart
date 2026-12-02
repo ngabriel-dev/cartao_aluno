@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
 import 'tela_perfil.dart';
 import 'tela_avisos.dart';
 import 'tela_disciplinas.dart';
+import 'aviso_modal.dart';
 
 void main() {
   runApp(const MeuCampusApp());
@@ -43,6 +45,17 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: telas[paginaAtual],
+
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            builder: (context) => const AvisoModal(),
+          );
+        },
+        child: const Icon(Icons.info),
+      ),
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: paginaAtual,
         onTap: (index) {
