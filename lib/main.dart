@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'tela_perfil.dart';
+import 'tela_avisos.dart';
+import 'tela_disciplinas.dart';
 
 void main() {
   runApp(const MeuCampusApp());
@@ -30,7 +33,7 @@ class TelaPrincipal extends StatefulWidget {
 class _TelaPrincipalState extends State<TelaPrincipal> {
   int paginaAtual = 0;
 
-  final telas = [
+  final List<Widget> telas = [
     const TelaPerfil(),
     const TelaAvisos(),
     const TelaDisciplinas(),
@@ -59,95 +62,6 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
           BottomNavigationBarItem(
             icon: Icon(Icons.school),
             label: 'Disciplinas',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class TelaPerfil extends StatelessWidget {
-  const TelaPerfil({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Perfil do Aluno'),
-      ),
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CircleAvatar(
-              radius: 60,
-              child: Icon(Icons.person, size: 60),
-            ),
-            SizedBox(height: 20),
-            Text(
-              'Nickolas Gabriel',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Text('Ciência da Computação'),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class TelaAvisos extends StatelessWidget {
-  const TelaAvisos({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Avisos'),
-      ),
-      body: ListView(
-        children: const [
-          ListTile(
-            leading: Icon(Icons.campaign),
-            title: Text('Entrega do Projeto Flutter'),
-            subtitle: Text('Prazo na próxima semana'),
-          ),
-          ListTile(
-            leading: Icon(Icons.event),
-            title: Text('Apresentação Final'),
-            subtitle: Text('Data: Sexta-feira'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class TelaDisciplinas extends StatelessWidget {
-  const TelaDisciplinas({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Disciplinas'),
-      ),
-      body: ListView(
-        children: const [
-          ListTile(
-            leading: Icon(Icons.book),
-            title: Text('Programação Mobile'),
-          ),
-          ListTile(
-            leading: Icon(Icons.book),
-            title: Text('Banco de Dados'),
-          ),
-          ListTile(
-            leading: Icon(Icons.book),
-            title: Text('Engenharia de Software'),
           ),
         ],
       ),
